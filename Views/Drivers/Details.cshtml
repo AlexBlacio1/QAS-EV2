@@ -1,0 +1,79 @@
+﻿@model F1DriversApp.Models.Driver
+
+@{
+    ViewData["Title"] = "Detalles del Piloto";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Detalles del Piloto</h2>
+
+    <div class="card shadow-sm p-3 mb-4">
+        <div class="card-body">
+            <table class="table table-borderless">
+                <tbody>
+                    <tr>
+                        <th>Nombre Completo</th>
+                        <td>@Model.Name @Model.Surname</td>
+                    </tr>
+                    <tr>
+                        <th>Nacionalidad</th>
+                        <td>
+                            <span class="badge bg-info text-dark">@Model.Nationality</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Fecha de Nacimiento</th>
+                        <td>@Model.Birthday</td>
+                    </tr>
+                    <tr>
+                        <th>ID Conductor</th>
+                        <td>@Model.DriverId</td>
+                    </tr>
+                    <tr>
+                        <th>Más Información</th>
+                        <td>
+                            <a href="@Model.Url" target="_blank" class="btn btn-sm btn-primary">
+                                Ver Biografía
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+    </div>
+</div>
+
+<style>
+    h2 {
+        font-weight: 700;
+        color: #343a40;
+    }
+
+    .card {
+        border-radius: 12px;
+        background-color: #f8f9fa;
+    }
+
+    .table th {
+        width: 200px;
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .table td {
+        color: #212529;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+        padding: 0.5em 0.75em;
+    }
+
+    a.btn-primary {
+        text-decoration: none;
+    }
+</style>
